@@ -21,6 +21,8 @@
           <h2>{{ p.nom }}</h2>
           <p>{{ p.categorie }}</p>
           <p class="prix">{{ p.prix }} DH</p>
+          <p v-if="p.stock > 0">En stock : {{ p.stock }}</p>
+          <p v-else>Rupture de stock</p>
         </article>
       </div>
     </main>
