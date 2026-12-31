@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
   <head>
-    <meta charset="utf 8" />
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Mini catalogue</title>
     <link rel="stylesheet" href="style.css" />
@@ -27,6 +27,11 @@
           ><input v-model="enStock" type="checkbox" /> En stock
           uniquement</label
         >
+        <select v-model="tri" aria-label="Trier par">
+          <option value="nom">Trier par nom</option>
+          <option value="prix">Trier par prix</option>
+        </select>
+        <button @click="reinitialiser">Réinitialiser</button>
       </div>
       <p>{{ produitsFiltres.length }} produit(s) sur {{ produits.length }}</p>
       <div class="grille">
@@ -130,18 +135,32 @@
                 image: "/products/supp.png",
               },
             ],
+            tri: "nom",
           };
         },
         computed: {
           produitsFiltres() {
             const texte = this.recherche.trim().toLowerCase();
-            return this.produits.filter(
+            const liste = this.produits.filter(
               (p) =>
                 p.nom.toLowerCase().includes(texte) &&
                 (this.categorie === "toutes" ||
                   p.categorie === this.categorie) &&
                 (!this.enStock || p.stock > 0)
             );
+
+            if (this.tri === "prix") {
+              return liste.sort((a, b) => a.prix - b.prix);
+            }
+            return liste.sort((a, b) => a.nom.localeCompare(b.nom));
+          },
+        },
+        methods: {
+          reinitialiser() {
+            this.recherche = "";
+            this.categorie = "toutes";
+            this.enStock = false;
+            this.tri = "nom";
           },
         },
       }).mount("#app");
