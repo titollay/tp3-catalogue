@@ -31,7 +31,12 @@
           <option value="nom">Trier par nom</option>
           <option value="prix">Trier par prix</option>
         </select>
-        <button @click="reinitialiser">Réinitialiser</button>
+
+        <button class="btn-31" @click="reinitialiser">
+          <span class="text-container">
+            <span class="text">Réinitialiser</span>
+          </span>
+        </button>
       </div>
       <p>{{ produitsFiltres.length }} produit(s) sur {{ produits.length }}</p>
       <div class="grille">
