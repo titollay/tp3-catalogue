@@ -47,11 +47,22 @@
           <p class="prix">{{ p.prix }} DH</p>
           <p v-if="p.stock > 0">En stock : {{ p.stock }}</p>
           <p v-else>Rupture de stock</p>
+          <p v-if="p.stock > 0">En stock : {{ p.stock }}</p>
+          <p v-else>Rupture de stock</p>
+          <button :disabled="p.stock === 0" @click="ajouter(p)">
+            Ajouter au panier
+          </button>
         </article>
       </div>
       <p v-if="produitsFiltres.length === 0">
         Aucun produit ne correspond à ces filtres.
       </p>
+      <section class="panier">
+        <h2>Panier : {{ panier.length }} article(s)</h2>
+        <p>Total : {{ total }} DH</p>
+        <p v-show="total >= 1000">Livraison gratuite !</p>
+        <button @click="vider">Vider le panier</button>
+      </section>
     </main>
     <script>
       Vue.createApp({
@@ -136,6 +147,7 @@
               },
             ],
             tri: "nom",
+            panier: [],
           };
         },
         computed: {
@@ -154,6 +166,9 @@
             }
             return liste.sort((a, b) => a.nom.localeCompare(b.nom));
           },
+          total() {
+            return this.panier.reduce((somme, p) => somme + p.prix, 0);
+          },
         },
         methods: {
           reinitialiser() {
@@ -161,6 +176,17 @@
             this.categorie = "toutes";
             this.enStock = false;
             this.tri = "nom";
+          },
+          ajouter(p) {
+            if (p.stock === 0) return;
+            p.stock--;
+            this.panier.push(p);
+          },
+          vider() {
+            for (const p of this.panier) {
+              p.stock++;
+            }
+            this.panier = [];
           },
         },
       }).mount("#app");
